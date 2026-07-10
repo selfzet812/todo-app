@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Todos - Todo App</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <h1>My Todos</h1>
+        <form class="logout-form" th:action="@{/logout}" method="post">
+            <button type="submit">Log out</button>
+        </form>
+    </div>
+    <p class="muted">Logged in as <strong th:text="${username}"></strong></p>
+
+    <form class="add-form" th:action="@{/todos}" method="post">
+        <input type="text" name="title" placeholder="What needs to be done?" required autofocus>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul class="todo-list">
+        <li th:each="todo : ${todos}">
+            <form class="inline" th:action="@{/todos/{id}/toggle(id=${todo.id})}" method="post">
+                <input type="hidden" name="completed" th:value="${!todo.completed}">
+                <input type="checkbox" onchange="this.form.submit()" th:checked="${todo.completed}">
+            </form>
+            <span class="title" th:classappend="${todo.completed} ? 'completed' : ''" th:text="${todo.title}"></span>
+            <form class="inline" th:action="@{/todos/{id}/delete(id=${todo.id})}" method="post">
+                <button type="submit" class="delete-btn">Delete</button>
+            </form>
+        </li>
+        <li th:if="${#lists.isEmpty(todos)}" class="muted">No todos yet. Add one above.</li>
+    </ul>
+</div>
+</body>
+</html>

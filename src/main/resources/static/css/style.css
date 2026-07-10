@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f4f5f7;
+    margin: 0;
+    padding: 0;
+    color: #1f2933;
+}
+
+.container {
+    max-width: 480px;
+    margin: 60px auto;
+    background: #fff;
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd2d9;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+button {
+    background: #3e64ff;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2d4fd6;
+}
+
+.error {
+    background: #fde8e8;
+    color: #9b1c1c;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.success {
+    background: #e6f9f0;
+    color: #0f6b47;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.muted {
+    color: #616e7c;
+    font-size: 14px;
+}
+
+a {
+    color: #3e64ff;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.add-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.add-form input[type="text"] {
+    flex: 1;
+}
+
+ul.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul.todo-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e4e7eb;
+}
+
+ul.todo-list li .title {
+    flex: 1;
+}
+
+ul.todo-list li .title.completed {
+    text-decoration: line-through;
+    color: #9aa5b1;
+}
+
+.delete-btn {
+    background: #e12d39;
+}
+
+.delete-btn:hover {
+    background: #b3221c;
+}
+
+form.inline {
+    display: inline;
+}
+
+.logout-form {
+    display: inline;
+}

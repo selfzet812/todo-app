@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Todo App</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Create an account</h1>
+
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+
+    <form th:action="@{/register}" th:object="${registerForm}" method="post">
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" th:field="*{username}" required autofocus>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" required minlength="4">
+        </div>
+        <button type="submit">Register</button>
+    </form>
+
+    <p class="muted">Already have an account? <a th:href="@{/login}">Log in here</a>.</p>
+</div>
+</body>
+</html>
