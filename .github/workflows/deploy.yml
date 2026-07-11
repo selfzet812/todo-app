@@ -1,0 +1,40 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-central-1
+
+      - name: Login to ECR
+        run: |
+          aws ecr get-login-password --region eu-central-1 | docker login --username AWS --password-stdin 676963688479.dkr.ecr.eu-central-1.amazonaws.com
+
+      - name: Build and push
+        run: |
+          docker build -t todo-app .
+          docker tag todo-app:latest 676963688479.dkr.ecr.eu-central-1.amazonaws.com/todo-app:latest
+          docker push 676963688479.dkr.ecr.eu-central-1.amazonaws.com/todo-app:latest
+
+      - name: Deploy to k3s
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.K3S_HOST }}
+          username: ubuntu
+          key: ${{ secrets.K3S_SSH_KEY }}
+          script: |
+            aws ecr get-login-password --region eu-central-1 | sudo docker login --username AWS --password-stdin 676963688479.dkr.ecr.eu-central-1.amazonaws.com
+            sudo kubectl rollout restart deployment todo-app -n todo-app
