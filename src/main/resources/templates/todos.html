@@ -2,36 +2,51 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>My Todos - Todo App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todos — Todo App</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="container">
     <div class="topbar">
-        <h1>My Todos</h1>
+        <div>
+            <div class="brand" style="margin-bottom: 6px;">
+                <span class="brand-icon">✓</span>
+                <h1 style="margin: 0;">My Todos</h1>
+            </div>
+            <div class="user-meta">
+                <span class="user-pill">
+                    <span class="status-dot"></span>
+                    <strong th:text="${username}"></strong>
+                </span>
+                <span class="count-pill" th:text="${#lists.size(todos)} + ' tasks'">0 tasks</span>
+            </div>
+        </div>
         <form class="logout-form" th:action="@{/logout}" method="post">
-            <button type="submit">Log out</button>
+            <button type="submit" class="btn-ghost">Sign out</button>
         </form>
     </div>
-    <p class="muted">Logged in as <strong th:text="${username}"></strong></p>
 
     <form class="add-form" th:action="@{/todos}" method="post">
         <input type="text" name="title" placeholder="What needs to be done?" required autofocus>
-        <button type="submit">Add</button>
+        <button type="submit">+ Add</button>
     </form>
 
     <ul class="todo-list">
-        <li th:each="todo : ${todos}">
+        <li class="todo-item" th:each="todo : ${todos}" th:classappend="${todo.completed} ? 'is-completed' : ''">
             <form class="inline" th:action="@{/todos/{id}/toggle(id=${todo.id})}" method="post">
                 <input type="hidden" name="completed" th:value="${!todo.completed}">
-                <input type="checkbox" onchange="this.form.submit()" th:checked="${todo.completed}">
+                <input type="checkbox" class="todo-checkbox" onchange="this.form.submit()" th:checked="${todo.completed}" aria-label="Toggle task">
             </form>
             <span class="title" th:classappend="${todo.completed} ? 'completed' : ''" th:text="${todo.title}"></span>
             <form class="inline" th:action="@{/todos/{id}/delete(id=${todo.id})}" method="post">
-                <button type="submit" class="delete-btn">Delete</button>
+                <button type="submit" class="delete-btn" title="Delete task">Delete</button>
             </form>
         </li>
-        <li th:if="${#lists.isEmpty(todos)}" class="muted">No todos yet. Add one above.</li>
+        <li th:if="${#lists.isEmpty(todos)}" class="empty-state">
+            <div class="empty-icon">✨</div>
+            <div>No tasks yet. Add your first one above!</div>
+        </li>
     </ul>
 </div>
 </body>

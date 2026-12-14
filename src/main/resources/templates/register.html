@@ -2,28 +2,35 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Register - Todo App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Todo App</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<div class="container">
+<div class="container auth-card">
+    <div class="brand">
+        <span class="brand-icon">✓</span>
+        <span class="brand-name">Todo App</span>
+    </div>
+
     <h1>Create an account</h1>
+    <p class="subtitle">Start organizing your tasks in seconds.</p>
 
     <div class="error" th:if="${error}" th:text="${error}"></div>
 
     <form th:action="@{/register}" th:object="${registerForm}" method="post">
         <div class="field">
             <label for="username">Username</label>
-            <input type="text" id="username" th:field="*{username}" required autofocus>
+            <input type="text" id="username" th:field="*{username}" placeholder="Choose a username" required autofocus>
         </div>
         <div class="field">
             <label for="password">Password</label>
-            <input type="password" id="password" th:field="*{password}" required minlength="4">
+            <input type="password" id="password" th:field="*{password}" placeholder="At least 4 characters" required minlength="4">
         </div>
-        <button type="submit">Register</button>
+        <button type="submit" class="btn-full">Create account</button>
     </form>
 
-    <p class="muted">Already have an account? <a th:href="@{/login}">Log in here</a>.</p>
+    <p class="auth-footer">Already have an account? <a th:href="@{/login}">Sign in</a></p>
 </div>
 </body>
 </html>
