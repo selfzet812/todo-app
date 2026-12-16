@@ -1,13 +1,6 @@
 name: CI Pipeline
 on:
   push:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
-  pull_request:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
 jobs:
   integration-test:
     runs-on: ubuntu-latest
