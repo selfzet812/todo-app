@@ -1,0 +1,4 @@
+# Fixed only in Spring Framework 7.0.9 (Spring Boot 4 major upgrade).
+# Not exploitable: app does not use XsltView or SSE endpoints.
+CVE-2026-47884
+CVE-2026-47890
