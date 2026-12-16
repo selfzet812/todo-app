@@ -14,7 +14,7 @@ FROM eclipse-temurin:17-jre-alpine
 
 WORKDIR /app
 
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup -h /app -s /sbin/nologin
+RUN apk upgrade --no-cache && addgroup -S appgroup && adduser -S appuser -G appgroup -h /app -s /sbin/nologin
 
 COPY --from=build --chown=appuser:appgroup /app/target/todo-app.jar app.jar
 
